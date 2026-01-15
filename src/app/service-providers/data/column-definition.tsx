@@ -72,6 +72,14 @@ export const columns = [
     sortUndefined: 'last',
     filterFn: statusFilterFn,
   }),
+  columnHelper.accessor('isApproved', {
+    header: 'Approved',
+    cell: (info) => {
+      const isApproved = info.getValue()
+      return <YesNoStatus status={isApproved ? 'yes' : 'no'} />
+    },
+    sortingFn: 'basic',
+  }),
   columnHelper.accessor('location', {
     header: 'Location',
     cell: (info) => info.getValue(),
